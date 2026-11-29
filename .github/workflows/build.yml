@@ -11,7 +11,7 @@ on:
 jobs:
   linux:
     name: Linux
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     
     steps:
     - name: Checkout code
@@ -21,6 +21,7 @@ jobs:
       
     - name: Set up needed libs
       run: | 
+        sudo apt-get update
         sudo apt-get install g++-multilib gcc-multilib 
         sudo dpkg --add-architecture i386 
         sudo apt-get update

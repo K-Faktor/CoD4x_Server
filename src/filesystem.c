@@ -4195,7 +4195,7 @@ typedef struct
 }fs_crcsum_t;
 
 #define SERVERFILECHKSUMBLOCKSIZE 2*1024*1024
-#define SERVERFILEMAXCHKSUM 512
+#define SERVERFILEMAXCHKSUM 2048  // Increasing the number of maps from 85 to 320
 
 
 

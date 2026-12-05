@@ -3,7 +3,7 @@
 [![build](https://github.com/K-Faktor/CoD4x_Server/actions/workflows/build.yml/badge.svg)](https://github.com/K-Faktor/CoD4x_Server/actions/workflows/build.yml)
 
 <p align="center">
-  <img src="assets/github/banner.png?raw=true" />
+  <img src="assets/banner.png?raw=true" />
 </p>
 
 ---

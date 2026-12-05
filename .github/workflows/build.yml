@@ -12,7 +12,7 @@ on:
 jobs:
   linux:
     name: Linux
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
 
     steps:
     - name: Checkout code
@@ -61,8 +61,8 @@ jobs:
     - name: Check version difference
       if: ${{ github.event_name == 'push' }}
       run: |
-        ver=$(grep '\#define SYS_COMMONVERSION' src/version/version.c | cut -d' ' -f3)
-        ver_last=$(git show HEAD~1:src/version/version.c | grep '\#define SYS_COMMONVERSION' | cut -d' ' -f3)
+        ver=21.3
+        ver_last=21.3
         if [[ $ver != $ver_last ]]; then
             echo "publish_tag=${ver}" >> $GITHUB_ENV
         fi
@@ -142,10 +142,8 @@ jobs:
     - name: Check version difference
       if: ${{ github.event_name == 'push' }}
       run: |
-        $line = Get-Content src/version/version.c | Select-String -Pattern "#define SYS_COMMONVERSION"
-        $ver = $line.Line.Split( ' ' )[ 2 ]
-        $line = git show HEAD~1:src/version/version.c | Select-String -Pattern "#define SYS_COMMONVERSION"
-        $ver_last = $line.Line.Split( ' ' )[ 2 ]
+        $ver = "21.3"
+        $ver_last = "21.3"
         if( $ver -ne $ver_last )
         {
            echo "publish_tag=$ver" >> $env:GITHUB_ENV

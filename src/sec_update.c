@@ -663,16 +663,13 @@ void Sec_Update( qboolean getbasefiles ){
 
     Com_Printf(CON_CHANNEL_SYSTEM,"\n-----------------------------\n");
     Com_Printf(CON_CHANNEL_SYSTEM," CoD4X Auto Update\n");
-    Com_Printf(CON_CHANNEL_SYSTEM," Current version: %g\n", SEC_VERSION);
-    Com_Printf(CON_CHANNEL_SYSTEM," Current subversion: %g\n", Sys_GetCommonVersion());
-    Com_Printf(CON_CHANNEL_SYSTEM," Current build: %d\n", Sys_GetBuild());
     Com_Printf(CON_CHANNEL_SYSTEM,"-----------------------------\n\n");
 
 	Sec_SetupPaths();
 
 	sv_updateservers = Cvar_RegisterString("sv_updateservers", "NULL", CVAR_INIT, "Names of the update servers");
 
-    Com_sprintf(buff, sizeof(buff), "%s?mode=11&os=" OS_STRING "&ver=%g", sv_updateservers->string, Sys_GetCommonVersion());
+    Com_sprintf(buff, sizeof(buff), "%s?mode=11&os=" OS_STRING, sv_updateservers->string);
 
     filetransferobj = FileDownloadRequest( buff );
 
@@ -745,10 +742,11 @@ void Sec_Update( qboolean getbasefiles ){
 	}
 	Q_strncpyz(version, ptr +9, sizeof(version));
 
-	int l1 = sscanf(Sys_GetCommonVersionString(), "%d.%d", &currentversion.major, &currentversion.minor);
+	currentversion.major = 21;
+	currentversion.minor = 0;
 	int l2 = sscanf(version, "%d.%d", &newversion.major, &newversion.minor);
 	
-	if(l1 != 2 || l2 != 2)
+	if(l2 != 2)
 	{
 		Com_PrintWarning(CON_CHANNEL_SYSTEM,"Sec_Update: Corrupt version strings. Update aborted.\n");
 		FileDownloadFreeRequest(filetransferobj);

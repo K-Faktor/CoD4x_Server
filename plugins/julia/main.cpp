@@ -461,7 +461,6 @@ PCL int OnInit(){	// Funciton called on server initiation
     sw->Printf("\t\"command\":\"HELO\",\n");
     sw->Printf("\t\"gamename\":\"Call of Duty 4 - Modern Warfare X18\",\n");
     sw->Printf("\t\"gamedir\":\"cod4\",\n");
-    sw->Printf("\t\"version\":\"%s\",\n", Plugin_GetCommonVersionString());
 
     Plugin_Cvar_VariableStringBuffer("rcon_password", sbuf, sizeof(sbuf));
 
@@ -950,7 +949,6 @@ void SendServerData( )
     char hostnamebuf[256];
     char maxclientsbuf[64];
     char privateclientsbuf[64];
-    char mstbuf[64];
 
 
     int i, c;
@@ -981,15 +979,12 @@ void SendServerData( )
     Plugin_Cvar_VariableStringBuffer("sv_hostname", hostnamebuf, sizeof(hostnamebuf));
     Plugin_Cvar_VariableStringBuffer("sv_maxclients", maxclientsbuf, sizeof(maxclientsbuf));
     Plugin_Cvar_VariableStringBuffer("sv_privateclients", privateclientsbuf, sizeof(privateclientsbuf));
-    Plugin_Cvar_VariableStringBuffer("g_mapstarttime", mstbuf, sizeof(mstbuf));
 
     sw->Printf("\t\"command\":\"serverstatus\",\n", c);
     sw->Printf("\t\"mapname\":\"%s\",\n", JSONEscape(mapnamebuf, tmp, sizeof(tmp)));
     sw->Printf("\t\"hostname\":\"%s\",\n", JSONEscape(hostnamebuf, tmp, sizeof(tmp)));
     sw->Printf("\t\"maxclients\":%s,\n", maxclientsbuf);
     sw->Printf("\t\"privateclients\":%s,\n", privateclientsbuf);
-    sw->Printf("\t\"mapstartime\":\"%s\",\n", JSONEscape(mstbuf, tmp, sizeof(tmp)));
-    sw->Printf("\t\"version\":\"%s\",\n", Plugin_GetCommonVersionString());
 
     sw->Printf("\t\"playercount\":%d,\n", c);
     sw->Printf("\t\"players\":[\n");

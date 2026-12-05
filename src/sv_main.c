@@ -105,7 +105,6 @@ cvar_t	*sv_screenshotArrivedCmd;
 cvar_t	*sv_mapDownloadCompletedCmd;
 cvar_t	*sv_master[MAX_MASTER_SERVERS];	// master server ip address
 cvar_t	*sv_masterservers;
-cvar_t	*g_mapstarttime;
 cvar_t	*sv_uptime;
 
 cvar_t* sv_g_gametype;
@@ -869,8 +868,7 @@ __optimize3 __regparm1 void SVC_Info( netadr_t *from ) {
     Info_SetValueForKey( infostring, "sv_maxclients", va("%i", sv_maxclients->integer - sv_privateClients->integer ) );
     Info_SetValueForKey( infostring, "gametype", sv_g_gametype->string );
     Info_SetValueForKey( infostring, "pure", va("%i", sv_pure->boolean ) );
-    Info_SetValueForKey( infostring, "build", va("%i", Sys_GetBuild()));
-    Info_SetValueForKey( infostring, "shortversion", va("x%d", PROTOCOL_VERSION) );
+    Info_SetValueForKey( infostring, "shortversion", va("%s %s", Q3X_VERSION, PLATFORM_DISPLAY) );
 
     if(*sv_password->string)
     {
@@ -1215,7 +1213,6 @@ void SVC_SourceEngineQuery_WriteInfo( msg_t* msg, const char* challengeStr, qboo
         if(masterserver)
         {
             MSG_WriteLong( msg, psvs.masterServer_id);
-            MSG_WriteLong( msg, Sys_GetBuild());
             MSG_WriteString( msg, masterServerSecret);
 
         }
@@ -3084,7 +3081,6 @@ void SV_InitCvarsOnce(void){
     sv_authorizemode = Cvar_RegisterInt("sv_authorizemode", 1, -1, 1, CVAR_ARCHIVE, "How to authorize clients, 0=acceptall(No GUIDs) 1=accept no one with invalid GUID");
     sv_showasranked = Cvar_RegisterBool("sv_showasranked", qfalse, 0, "List the server in serverlist of ranked servers even when it is modded");
     sv_statusfile = Cvar_RegisterString("sv_statusfilename", "serverstatus.xml", CVAR_ARCHIVE, "Filename to write serverstatus to disk");
-    g_mapstarttime = Cvar_RegisterString("g_mapStartTime", "", CVAR_SERVERINFO | CVAR_ROM, "Time when current map has started");
     g_friendlyPlayerCanBlock = Cvar_RegisterBool("g_friendlyPlayerCanBlock", qfalse, 0, "Flag whether friendly players can block each other");
     g_FFAPlayerCanBlock = Cvar_RegisterBool("g_FFAPlayerCanBlock", qtrue, 0, "Flag whether players in non team based games can block each other");
     sv_password = Cvar_RegisterString("g_password", "", CVAR_ARCHIVE, "Password which is required to join this server");
@@ -3516,13 +3512,6 @@ qboolean SV_FFAPlayerCanBlock(){
 
 //Few custom added things which should happen if we load a new level or restart a level
 void SV_PreLevelLoad(){
-    Com_UpdateRealtime();
-    time_t realtime = Com_GetRealtime();
-    char *timestr = ctime(&realtime);
-    timestr[strlen(timestr)-1]= 0;
-
-    Cvar_SetString(g_mapstarttime, timestr);
-
     if(!onExitLevelExecuted)
     {
         PHandler_Event(PLUGINS_ONEXITLEVEL, NULL);
@@ -5138,7 +5127,6 @@ void SV_HostMigrationPackSingleClientData(client_t *cl, msg_t* msg)
     MSG_WriteShort(msg, cl->netchan.qport);
     MSG_WriteLong(msg, cl->power);
     MSG_WriteLong(msg, cl->connectedTime);
-    MSG_WriteData(msg, cl->xversion, sizeof(cl->xversion));
     MSG_WriteLong(msg, cl->protocol);
     MSG_WriteInt64(msg, cl->steamid);
     MSG_WriteInt64(msg, cl->steamidPending);

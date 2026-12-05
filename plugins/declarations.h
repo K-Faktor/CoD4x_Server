@@ -1061,7 +1061,6 @@ typedef struct client_s
 	float			jumpHeight;
 	qboolean		needPassword;
 	unsigned int	connectedTime;
-	char			xversion[8];
 	int				protocol;
 	qboolean		needupdate;
 	qboolean		updateconnOK;

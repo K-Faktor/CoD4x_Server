@@ -627,8 +627,6 @@ static void SV_MiniStatus_f( void ) {
 
 		Com_Printf(CON_CHANNEL_DONT_FILTER,"%3i ", cl->clFPS);
 
-		Com_Printf(CON_CHANNEL_DONT_FILTER,"%s ", cl->xversion);
-
 		switch(cl->steamstatus)
 		{
 		    case 1:

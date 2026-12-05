@@ -628,7 +628,6 @@ align(1)://90b4f8c
 	//Free Space
 	qboolean		enteredWorldForFirstTime;
 	uint		connectedTime;
-	char[8]			xversion;
 	int			protocol;
 	qboolean		needupdate;
 	qboolean		updateconnOK;

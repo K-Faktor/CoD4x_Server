@@ -38,14 +38,23 @@
 #define HEARTBEAT_GAME "COD-4"
 #define HEARTBEAT_DEAD "flatline"
 
-#define PRODUCT_VERSION "1.0"
-
 #define Q3_VERSION "-"
 #define Q3X_VERSION "1.8"
 
 #define GAME_STRING "CoD4 X"
 
-#include "version/version.h"
+#if defined(_WIN32)
+#define PLATFORM_DISPLAY "Windows"
+#elif defined(__APPLE__)
+#define PLATFORM_DISPLAY "MacOSX"
+#elif defined(__linux__) || defined(__gnu_linux__)
+#define PLATFORM_DISPLAY "Linux"
+#elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__OpenBSD__) || defined(__NetBSD__)
+#define PLATFORM_DISPLAY "BSD"
+#else
+#define PLATFORM_DISPLAY "Unknown"
+#endif
+
 
 #define MAX_CLIENTS 64
 //#define MAX_CONFIGSTRINGS 2*2442

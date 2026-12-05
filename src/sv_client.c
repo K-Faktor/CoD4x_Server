@@ -167,18 +167,6 @@ __optimize3 __regparm1 void SV_DirectConnect( netadr_t *from ) {
 
 	version = atoi( Info_ValueForKey( userinfo, "protocol" ));
 
-#ifdef DEVRELEASE
-	char* xversion;
-
-	xversion = Info_ValueForKey( userinfo, "xver");
-	if(Q_stricmp(xversion, Sys_GetCommonVersionString()) && version > 7)
-	{
-		NET_OutOfBandPrint( NS_SERVER, from, "error\nBad subversion. Server expects subversion %s but client is %s\n", Sys_GetCommonVersionString(), xversion );
-		return;
-	}
-
-#endif
-
 	newcl = NULL;
 
 	// quick reject
@@ -243,7 +231,7 @@ __optimize3 __regparm1 void SV_DirectConnect( netadr_t *from ) {
 			if(version < 9)
 			{
 				NET_OutOfBandPrint( NS_SERVER, from, "error\nThis server requires protocol version: %d\n"
-							    "Please install the unofficial CoD4X-update you can find at http://cod4x.ovh\n",
+							    "Please update your CoD4X client.\n",
 							    sv_protocol->integer);
 			}else{
 #ifdef BETA_RELEASE
@@ -259,7 +247,7 @@ __optimize3 __regparm1 void SV_DirectConnect( netadr_t *from ) {
 				}else{
 					NET_OutOfBandPrint( NS_SERVER, from, "error\nThis server requires protocol version: %d\n"
 									"To update to protocol version 21 please look in CoD4X serverlist (ingame server browser) for an updating-server\n"
-									"or install the new client update manually from https://cod4x.ovh\n"
+
 									"Note: Ingame autoupdate will not work", sv_protocol->integer);					
 				}
 #endif
@@ -510,8 +498,6 @@ __optimize3 __regparm1 void SV_DirectConnect( netadr_t *from ) {
 	newcl->lastPacketTime = svs.time;
 	newcl->lastConnectTime = svs.time;
 
-	Q_strncpyz(newcl->xversion, Info_ValueForKey( userinfo, "xver"), sizeof(newcl->xversion));
-
 #ifdef COD4X18UPDATE
 	if(newcl->needupdate)
 	{
@@ -532,7 +518,7 @@ __optimize3 __regparm1 void SV_DirectConnect( netadr_t *from ) {
 		}
 		if(svs.time - newcl->updateBeginTime > 18000)
 		{
-			NET_OutOfBandPrint( NS_SERVER, from, "error\n%s\n", "Can not connect to server because the update backend is unavailable\nTo join this server you have to install the required update manually.\nPlease visit www.cod4x.ovh/clupdate");
+			NET_OutOfBandPrint( NS_SERVER, from, "error\n%s\n", "Can not connect to server because the update backend is unavailable\nTo join this server you have to install the required update manually.");
 			Com_Printf(CON_CHANNEL_SERVER,"Rejected client %s because updatebackend is unavailable\n", nick);
 			SV_FreeClientScriptId(newcl);
 			Com_Memset(newcl, 0, sizeof(client_t));
@@ -2104,7 +2090,6 @@ void __cdecl SV_VerifyPaks_f(client_t *cl)
       pArg = SV_Cmd_Argv(nCurArg++);
       pArg++; // Skip L
       cl->localization = atoi( pArg );
-//#if(10*(SYS_COMMONVERSION) >= 200)
       pArg = SV_Cmd_Argv(nCurArg++);
       int clserverid = atoi(pArg);
       if((clserverid & 0xffffff00) != (sv.start_frameTime & 0xffffff00))

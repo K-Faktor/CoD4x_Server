@@ -469,12 +469,14 @@ static void Com_InitCvars( void ){
     com_animCheck = Cvar_RegisterBool("com_animCheck", qfalse, 0, "Check anim tree");
     s = va("%s %s %s build %i %s", GAME_STRING,Q3_VERSION,PLATFORM_STRING, Sys_GetBuild(), __DATE__);
 
-    com_version = Cvar_RegisterString ("version", s, CVAR_ROM | CVAR_SERVERINFO , "Game version");
-    com_shortversion = Cvar_RegisterString ("shortversion", Q3_VERSION, CVAR_ROM | CVAR_SERVERINFO , "Short game version");
-
-    Cvar_RegisterInt ("build", Sys_GetBuild(), Sys_GetBuild(), Sys_GetBuild(), CVAR_ROM | CVAR_SERVERINFO, "Count of SCM commits since project has been started");
-    Cvar_RegisterString("branch", Sys_GetBranch(), CVAR_ROM | CVAR_SERVERINFO, "Name of SCM branch");
-    Cvar_RegisterString("revision", Sys_GetRevision(), CVAR_ROM | CVAR_SERVERINFO, "Hash of SCM revision");
+    com_version = Cvar_RegisterString ("version", s, CVAR_ROM, "Game version");
+#if defined( _WIN32 ) || defined( __WIN32__ )
+    com_shortversion = Cvar_RegisterString ("shortversion", "1.8 - Windows", CVAR_ROM | CVAR_SERVERINFO , "Short game version");
+#elif defined( __linux__ )
+    com_shortversion = Cvar_RegisterString ("shortversion", "1.8 - Linux", CVAR_ROM | CVAR_SERVERINFO , "Short game version");
+#else
+    com_shortversion = Cvar_RegisterString ("shortversion", "1.8 - " PLATFORM_STRING, CVAR_ROM | CVAR_SERVERINFO , "Short game version");
+#endif
     useFastFile = Cvar_RegisterBool ("useFastFiles", qtrue, 16, "Enables loading data from fast files");
     //MasterServer
     //AuthServer
@@ -573,8 +575,6 @@ void Com_Init(char* commandLine){
     }
 
     Com_StartupVariable(NULL);
-
-    Cvar_RegisterString ("_CoD4 X Site", "http://cod4x.ovh", CVAR_ROM | CVAR_SERVERINFO , "");
 
     cvar_modifiedFlags &= ~CVAR_ARCHIVE;
 

@@ -90,10 +90,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - name: Get MinGW (i686-14.2.0-release-posix-dwarf-msvcrt-rt_v12-rev2)
+    - name: Get MinGW (i686-15.2.0-release-posix-dwarf-msvcrt-rt_v13-rev1)
       run: |
         cd C:/
-        Start-BitsTransfer -Source https://github.com/niXman/mingw-builds-binaries/releases/download/14.2.0-rt_v12-rev2/i686-14.2.0-release-posix-dwarf-msvcrt-rt_v12-rev2.7z -Destination mingw32.7z
+        Start-BitsTransfer -Source https://github.com/niXman/mingw-builds-binaries/releases/download/15.2.0-rt_v13-rev1/i686-15.2.0-release-posix-dwarf-msvcrt-rt_v13-rev1.7z -Destination mingw32.7z
         7z x -y mingw32.7z
 
     - name: Get NASM

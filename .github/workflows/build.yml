@@ -34,19 +34,20 @@ jobs:
     - name: Check version difference
       if: ${{ !github.head_ref }}
       run: |
-        ver=$(grep '\#define SYS_COMMONVERSION' src/version/version.c | cut -d' ' -f3)
-        git checkout HEAD~1 src/version/version.c
-        ver_last=$(grep '\#define SYS_COMMONVERSION' src/version/version.c | cut -d' ' -f3)
-        if [[ $ver != $ver_last ]]; then
+        ver=$(grep '#define SYS_COMMONVERSION' src/version/version.c | cut -d' ' -f3)
+        if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+          ver_last=$(git show HEAD~1:src/version/version.c | grep '#define SYS_COMMONVERSION' | cut -d' ' -f3)
+        else
+          ver_last=$ver
+        fi
+        if [[ "$ver" != "$ver_last" ]]; then
             echo "publish_tag=${ver}" >> $GITHUB_ENV
         fi
 
     - name: Build plugins
-      if: ${{ env.publish_tag }}
       run: make plugins
 
     - name: Pack plugins
-      if: ${{ env.publish_tag }}
       run: |
         cd plugins
         mkdir plugins
@@ -89,10 +90,10 @@ jobs:
     runs-on: windows-latest
 
     steps:
-    - name: Get MinGW (i686-8.1.0-release-posix-dwarf)
+    - name: Get MinGW (i686-14.2.0-release-posix-dwarf-msvcrt-rt_v12-rev2)
       run: |
         cd C:/
-        Start-BitsTransfer -Source https://downloads.sourceforge.net/mingw-w64/i686-8.1.0-release-posix-dwarf-rt_v6-rev0.7z -Destination mingw32.7z
+        Start-BitsTransfer -Source https://github.com/niXman/mingw-builds-binaries/releases/download/14.2.0-rt_v12-rev2/i686-14.2.0-release-posix-dwarf-msvcrt-rt_v12-rev2.7z -Destination mingw32.7z
         7z x -y mingw32.7z
 
     - name: Get NASM
@@ -121,16 +122,19 @@ jobs:
       run: |
         $line = Get-Content src/version/version.c | Select-String -Pattern "#define SYS_COMMONVERSION"
         $ver = $line.Line.Split( ' ' )[ 2 ]
-        git checkout HEAD~1 src/version/version.c
-        $line = Get-Content src/version/version.c | Select-String -Pattern "#define SYS_COMMONVERSION"
-        $ver_last = $line.Line.Split( ' ' )[ 2 ]
+        $ver_last = $ver
+        if (git rev-parse --verify HEAD~1)
+        {
+          $content = git show "HEAD~1:src/version/version.c"
+          $line = $content | Select-String -Pattern "#define SYS_COMMONVERSION"
+          $ver_last = $line.Line.Split( ' ' )[ 2 ]
+        }
         if( $ver -ne $ver_last )
         {
            echo "publish_tag=$ver" >> $env:GITHUB_ENV
         }
 
     - name: Build plugins
-      if: ${{ env.publish_tag }}
       run: |
         $path = $env:Path
         $env:Path = "C:\mingw32\bin;"
@@ -138,7 +142,6 @@ jobs:
         mingw32-make plugins
 
     - name: Pack plugins
-      if: ${{ env.publish_tag }}
       run: |
         cd plugins
         mkdir plugins
